@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearby</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand-row"><span class="brand"><span class="brand-mark" aria-hidden="true">⇄</span> nearby</span><button id="open-window" type="button" class="quiet">Open main window</button></div>
+  <nav aria-label="Main"><button id="nav-send" type="button" aria-current="page">Send</button><button id="nav-transfers" type="button">Transfers</button><button id="nav-devices" type="button">Devices</button><button id="nav-settings" type="button">Settings</button></nav>
+</header>
+<div id="error" class="banner" role="alert" tabindex="-1" hidden></div>
+<main id="main-view">
+  <p id="bitlocker" class="banner soft" hidden>BitLocker looks to be off. Files on this computer aren't encrypted at rest.</p>
+
+  <section id="pending-panel" class="card accent" hidden>
+    <h2 id="pending-title"></h2>
+    <ul id="pending-choices" class="list"></ul>
+    <p id="pending-none" class="muted" hidden>No computers paired yet. Pair one first.</p>
+    <button id="pending-cancel" type="button">Cancel</button>
+  </section>
+
+  <section id="send-intro">
+    <p class="eyebrow">A little closer</p>
+    <h1>Send something over.</h1>
+    <p class="muted">Files, folders, or a quick thought.</p>
+  </section>
+
+  <section id="devices-panel" class="card">
+    <div class="card-head"><h2>Send to</h2><button id="pair-open" type="button" class="quiet">+ Pair a computer</button></div>
+    <p id="no-peers" class="muted" hidden>No computers paired yet. Open Nearby on both computers, then pair them once.</p>
+    <ul id="peers" class="list peers"></ul>
+  </section>
+
+  <section id="send-area">
+    <p id="destination" class="sr-only"></p>
+    <p id="choose-first" class="muted">Choose a computer above first.</p>
+    <div id="drop-zone" class="dropzone">
+      <div class="drop-icon" aria-hidden="true">↥</div>
+      <p class="title">Drop files or folders here</p>
+      <p id="drop-hint" class="muted" hidden>Let go to add them</p>
+      <p class="muted">Or choose what you'd like to send.</p>
+      <div class="row center">
+        <button id="choose-files" type="button">Choose files</button>
+        <button id="choose-folder" type="button">Choose folder</button>
+      </div>
+    </div>
+    <ul id="staged-files" class="list staged" aria-label="Files to send"></ul>
+    <button id="send-files" type="button" class="primary" disabled>Send files</button>
+    <p class="muted small">Encrypted between your paired computers. Nothing passes through the internet.</p>
+
+    <div class="card">
+      <label for="text-box" class="card-label">Text &amp; clipboard</label>
+      <textarea id="text-box" rows="3" placeholder="Type a message to send"></textarea>
+      <div class="row">
+        <button id="send-text" type="button">Send text</button>
+        <button id="send-clipboard" type="button">Send copied text</button>
+      </div>
+      <p class="muted small">Received text goes to the other computer's clipboard and is also listed in Nearby there.</p>
+    </div>
+  </section>
+
+  <section id="texts-panel" hidden>
+    <h2>Text messages</h2>
+    <ul id="texts" class="list texts"></ul>
+    <p class="muted small">Kept only while Nearby is running. Never saved to disk.</p>
+  </section>
+
+  <section id="transfers-panel">
+    <h2>Recent transfers</h2>
+    <p id="no-transfers" class="muted">Nothing sent yet.</p>
+    <ul id="transfers" class="list rows"></ul>
+  </section>
+
+  <section id="arrivals-panel">
+    <h2>Received</h2>
+    <p id="no-arrivals" class="muted">Nothing has arrived yet.</p>
+    <ul id="arrivals" class="list rows"></ul>
+  </section>
+
+  <footer>
+    <p id="this-computer" class="muted small"></p>
+    <p class="muted small">Closing this window keeps Nearby running in the system tray.</p>
+    <button id="more-toggle" type="button" class="quiet">Connection help &amp; history</button>
+    <div id="more-menu" class="row" hidden>
+      <button id="more-settings" type="button">Settings</button>
+      <button id="more-activity" type="button">Activity</button>
+      <button id="more-waiting" type="button">Waiting</button>
+      <button id="more-diagnose" type="button">Why can't I see it?</button>
+    </div>
+  </footer>
+</main>
+
+<main id="screen-view" hidden></main>
+<main id="firstrun-view" hidden></main>
+
+<main id="pair-view" hidden>
+  <div id="pair-error" class="banner" role="alert" hidden></div>
+  <h1>Pair a computer</h1>
+  <p class="muted">Do this once. Show a code on one computer and type it on the other.</p>
+
+  <div id="pair-choose">
+    <div class="row">
+      <button id="pair-show" type="button">Show a code on this computer</button>
+    </div>
+    <div class="row">
+      <button id="pair-type" type="button">Type a code from the other computer</button>
+    </div>
+  </div>
+
+  <div id="pair-show-panel" hidden>
+    <p id="pair-code" class="code"></p>
+    <p id="pair-code-help">Type this on the other computer. It works once, for 5 minutes.</p>
+    <p id="pair-my-address" class="muted" hidden></p>
+    <button id="pair-show-cancel" type="button">Cancel</button>
+  </div>
+
+  <div id="pair-type-panel" hidden>
+    <h3>Computers nearby</h3>
+    <p id="no-candidates" class="muted">None found yet. You can type an address below.</p>
+    <ul id="candidates" class="list"></ul>
+    <label for="pair-address">Or the other computer's address, like 192.168.1.20</label>
+    <input id="pair-address" type="text" autocomplete="off" spellcheck="false">
+    <label for="pair-digits">6-digit code</label>
+    <input id="pair-digits" type="text" inputmode="numeric" maxlength="6" autocomplete="off">
+    <div class="row">
+      <button id="pair-go" type="button">Pair</button>
+      <button id="pair-type-back" type="button">Back</button>
+    </div>
+  </div>
+
+  <hr>
+  <button id="pair-back" type="button">Back</button>
+</main>
+
+<script src="state.js"></script>
+<script src="settings.js"></script>
+<script src="activity.js"></script>
+<script src="waiting.js"></script>
+<script src="diagnose.js"></script>
+<script src="firstrun.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+[package]
+name = "nearby-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+blake3.workspace = true
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+directories = "6.0.0"
+fs4 = "0.13"
+getrandom.workspace = true
+keyring = { version = "3", default-features = false }
+keepawake = "0.6"
+mdns-sd = "0.21.7"
+netdev = "0.47.0"
+postcard.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+serde_json.workspace = true
+snow.workspace = true
+spake2.workspace = true
+tokio.workspace = true
+unicode-normalization = "0.1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+xattr = "1"
+keyring = { version = "3", default-features = false, features = ["apple-native"] }
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3", default-features = false, features = ["windows-native"] }
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+tempfile.workspace = true

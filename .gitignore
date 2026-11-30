@@ -1,0 +1,8 @@
+.DS_Store
+*.part
+apps/mac/Generated/
+apps/mac/Nearby.xcodeproj/
+build/
+dist/
+node_modules/
+target/

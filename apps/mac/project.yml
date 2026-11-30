@@ -1,0 +1,67 @@
+name: Nearby
+options:
+  bundleIdPrefix: com.nalepalabs
+  deploymentTarget:
+    macOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    ARCHS: arm64
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Nearby:
+    type: application
+    platform: macOS
+    sources:
+      - Nearby
+      - Shared
+      - Generated/nearby_ffi.swift
+    dependencies:
+      - framework: Generated/NearbyCore.xcframework
+        embed: false
+      - target: NearbyShare
+        embed: true
+    settings:
+      base:
+        INFOPLIST_FILE: Nearby/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.nalepalabs.nearby
+        ENABLE_APP_SANDBOX: NO
+        OTHER_LDFLAGS: ["-framework", "SystemConfiguration", "-framework", "CoreFoundation", "-framework", "Security", "-framework", "IOKit"]
+  NearbyShare:
+    type: app-extension
+    platform: macOS
+    sources:
+      - ShareExtension
+      - Shared
+    settings:
+      base:
+        INFOPLIST_FILE: ShareExtension/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.nalepalabs.nearby.share
+        PRODUCT_NAME: NearbyShare
+        CODE_SIGN_ENTITLEMENTS: ShareExtension/ShareExtension.entitlements
+  NearbyTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Nearby
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.nalepalabs.nearby.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Nearby.app/Contents/MacOS/Nearby"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        OTHER_LDFLAGS: ["-framework", "SystemConfiguration", "-framework", "CoreFoundation", "-framework", "Security", "-framework", "IOKit"]
+schemes:
+  Nearby:
+    build:
+      targets:
+        Nearby: all
+        NearbyTests: [test]
+    test:
+      environmentVariables:
+        NEARBY_TEST_HOST: "1"
+      targets:
+        - NearbyTests
