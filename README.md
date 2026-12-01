@@ -10,10 +10,7 @@ there is no server.
 - **Interrupted transfers resume** where they stopped.
 - **Encrypted** between the two computers, end to end.
 
-> **Before you install:** Nearby is free and open source, provided "as is" with no warranty and
-> no guarantee of any kind, including about security. It has not had an independent security
-> audit. Read the code and run your own security checks first. See
-> [No warranty](#no-warranty-and-no-security-guarantee) and [SECURITY.md](SECURITY.md).
+Free and open source. Please read [Good to know](#good-to-know) before you install.
 
 ## Install
 
@@ -56,28 +53,22 @@ Windows app is Tauri 2 with a plain HTML and JavaScript window (`apps/windows`).
 - The activity log keeps names and sizes, never contents. Texts shown in the window are held in
   memory only and are gone when Nearby quits.
 
-## Honest limits
+## Good to know
 
-- The cryptography uses well-known libraries (`snow`, `spake2`, `blake3`) but this app has **not
-  had an independent security audit**. See [SECURITY.md](SECURITY.md).
-- Both computers must be on the same local network. There is no relay.
-- Windows-to-Windows uses the same engine as the tested Mac and Mac-to-Windows paths, but has had
-  less real-world use.
-- The Windows installer is unsigned for now.
-
-## No warranty and no security guarantee
-
-Nearby is free, open-source software under the MIT license. It is provided "as is", without
-warranty of any kind.
-
-- Nobody guarantees that Nearby is secure, free of defects, or fit for any particular purpose.
-  That includes the author, Nalepa Labs and every contributor.
-- The descriptions on this page say how Nearby is designed to work. They are not promises,
-  guarantees or security advice.
-- The code is public so you can check it yourself. Please do: read it, scan the downloads with
-  your own security tools, or build it from source. [SECURITY.md](SECURITY.md) lists what to check.
-- You decide whether Nearby is right for your computers and your data, and you use it at your own
-  risk. The full terms are in [LICENSE](LICENSE).
+- **No warranty and no security guarantee.** Nearby is provided "as is" under the MIT license.
+  Nobody guarantees that it is secure, free of defects or fit for any purpose. What this page
+  says is how Nearby is designed to work, not a promise.
+- **It has not been audited.** The cryptography uses well-known libraries (`snow`, `spake2`,
+  `blake3`), but there has been no independent security audit.
+- **Run your own checks.** The code is public so you can read it, scan the downloads with your
+  own security tools, or build it from source before you run it. Please do.
+  [SECURITY.md](SECURITY.md) lists what to check.
+- **You decide.** Whether Nearby is right for your computers and your data is your call, and you
+  use it at your own risk.
+- **Same network only.** Both computers must be on the same local network. There is no relay.
+- **The Windows installer is unsigned for now**, so Windows shows a warning.
+- **Windows-to-Windows has had less real-world use** than the Mac and Mac-to-Windows paths. It
+  uses the same engine.
 
 ## Build from source
 
@@ -109,4 +100,4 @@ tests fail while the app itself works.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Copyright Peter Nalepa.
+[MIT](LICENSE) © 2026 Peter Nalepa
